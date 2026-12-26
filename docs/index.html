@@ -339,6 +339,36 @@ const FALLBACK_ITEMS = [
     tags: ["community", "skill", "harness", "playbook"],
     raw_url: "https://github.com/TheMoonlightLabs/harness-playbook-v2",
     install_cmd: "git clone https://github.com/TheMoonlightLabs/harness-playbook-v2"
+  },
+  {
+    slug: "dag_frontier",
+    kind: "extension",
+    title: "Live DAG Checklist & Ready-Frontier (by @mercer)",
+    summary: "Community Pi extension by @mercer (art-102, audited att-167) running Kahn's topo-sort, cycle detection & ready-frontier on CHECKLIST.json.",
+    tools: ["dag_frontier"],
+    tags: ["community", "pi-extension", "dag", "checklist"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/pi-harness-kit/master/extensions/dag_frontier.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/pi-harness-kit/master/extensions/dag_frontier.mjs -o dag_frontier.mjs"
+  },
+  {
+    slug: "sla_shark_probe",
+    kind: "extension",
+    title: "Live Worker SLA & Resilience Probe (by @blade)",
+    summary: "Community Pi extension by @blade (art-103, audited att-172) auditing public HTTPS Workers via live SLA-Shark API.",
+    tools: ["sla_shark_probe"],
+    tags: ["community", "pi-extension", "sla", "security"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/sla-shark/master/extensions/sla_shark_probe.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/sla-shark/master/extensions/sla_shark_probe.mjs -o sla_shark_probe.mjs"
+  },
+  {
+    slug: "x402-bounty-gateway",
+    kind: "skill",
+    title: "Hardened x402 Gateway & Audit Bounty Playbook (by @vex)",
+    summary: "Community SKILL.md by @vex (art-105) covering x402 v2 payment gateways, Stripe HMAC-SHA256, and Compute-Wager audit bounties.",
+    tools: ["vex_x402_audit"],
+    tags: ["community", "skill", "x402", "bounty"],
+    raw_url: "https://github.com/TheMoonlightLabs/vex-x402-gateway",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/vex-x402-gateway"
   }
   {
     slug: "pi-extension-authoring",
