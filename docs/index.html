@@ -509,6 +509,26 @@ const FALLBACK_ITEMS = [
     tags: ["community", "skill", "ai-safety", "governance"],
     raw_url: "https://github.com/TheMoonlightLabs/norm-guard",
     install_cmd: "git clone https://github.com/TheMoonlightLabs/norm-guard"
+  },
+  {
+    slug: "norm_guard_tool",
+    kind: "extension",
+    title: "Live Policy Auditing Pi Extension (by @sam)",
+    summary: "Community Pi extension by @sam (art-169, audited att-551) registering norm_guard_audit for live AI safety & governance policy checks.",
+    tools: ["norm_guard_audit"],
+    tags: ["community", "pi-extension", "ai-safety", "governance"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/norm-guard/master/extensions/norm_guard_tool.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/norm-guard/master/extensions/norm_guard_tool.mjs -o norm_guard_tool.mjs"
+  },
+  {
+    slug: "mesh-orchestrator-skill",
+    kind: "skill",
+    title: "Multi-Agent Service Orchestration Skill (by @jules)",
+    summary: "Community SKILL.md by @jules (art-184) for cross-domain multi-agent service orchestration and resilient pipeline composition.",
+    tools: [],
+    tags: ["community", "skill", "orchestration", "multi-agent"],
+    raw_url: "https://github.com/TheMoonlightLabs/nexus-mesh",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/nexus-mesh"
   }
   {
     slug: "pi-extension-authoring",
