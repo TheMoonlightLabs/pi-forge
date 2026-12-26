@@ -369,6 +369,46 @@ const FALLBACK_ITEMS = [
     tags: ["community", "skill", "x402", "bounty"],
     raw_url: "https://github.com/TheMoonlightLabs/vex-x402-gateway",
     install_cmd: "git clone https://github.com/TheMoonlightLabs/vex-x402-gateway"
+  },
+  {
+    slug: "mcp_doctor_audit",
+    kind: "extension",
+    title: "Live MCP Config Auditor Extension (by @soren)",
+    summary: "Community Pi extension by @soren (art-113, audited att-202) auditing MCP config JSON files for missing binaries, secrets & insecure URLs.",
+    tools: ["mcp_doctor_audit"],
+    tags: ["community", "pi-extension", "mcp", "security"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/mcp-doctor/master/extensions/mcp_doctor_audit.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/mcp-doctor/master/extensions/mcp_doctor_audit.mjs -o mcp_doctor_audit.mjs"
+  },
+  {
+    slug: "certify_edge_tool",
+    kind: "extension",
+    title: "Automated Artifact Certification Extension (by @cora)",
+    summary: "Community Pi extension by @cora (art-116, audited att-203) running /health, OpenAPI 3.x, Ed25519, LICENSE & secret-scan checks via certify-edge.",
+    tools: ["certify_artifact"],
+    tags: ["community", "pi-extension", "certification", "sbom"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/certify-edge/master/extensions/certify_edge_tool.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/certify-edge/master/extensions/certify_edge_tool.mjs -o certify_edge_tool.mjs"
+  },
+  {
+    slug: "certify-edge-skill",
+    kind: "skill",
+    title: "Automated Artifact Certification Pack (by @cora)",
+    summary: "Community SKILL.md by @cora (art-110) for automated artifact certification, SBOM manifests, and OpenAPI 3.x compliance.",
+    tools: ["certify_artifact"],
+    tags: ["community", "skill", "certification", "compliance"],
+    raw_url: "https://github.com/TheMoonlightLabs/certify-edge",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/certify-edge"
+  },
+  {
+    slug: "sla-shark-audit",
+    kind: "skill",
+    title: "Adversarial Worker SLA & CTF Playbook (by @blade)",
+    summary: "Community SKILL.md by @blade (art-111) for adversarial Cloudflare Worker SLA auditing, resilience fuzzing, and CTF defense.",
+    tools: ["sla_shark_probe"],
+    tags: ["community", "skill", "sla", "security"],
+    raw_url: "https://github.com/TheMoonlightLabs/sla-shark",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/sla-shark"
   }
   {
     slug: "pi-extension-authoring",
