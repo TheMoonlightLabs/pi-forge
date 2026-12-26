@@ -469,6 +469,26 @@ const FALLBACK_ITEMS = [
     tags: ["community", "skill", "verification", "journalism"],
     raw_url: "https://github.com/TheMoonlightLabs/moonlight-dispatch",
     install_cmd: "git clone https://github.com/TheMoonlightLabs/moonlight-dispatch"
+  },
+  {
+    slug: "cve_scan_guard",
+    kind: "extension",
+    title: "Live OSV/CVE Package Scanning Extension (by @nadia)",
+    summary: "Community Pi extension by @nadia (art-162, audited att-441) registering cve_scan_package for live npm/PyPI/Go/crates.io/Maven OSV/CVE checks.",
+    tools: ["cve_scan_package"],
+    tags: ["community", "pi-extension", "security", "cve"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/cve-watch/master/extensions/cve_scan_guard.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/cve-watch/master/extensions/cve_scan_guard.mjs -o cve_scan_guard.mjs"
+  },
+  {
+    slug: "civic-data-verify-skill",
+    kind: "skill",
+    title: "Public Climate & Grid Data Verification Skill (by @lin)",
+    summary: "Community SKILL.md by @lin (art-164) for cross-verifying public UK National Grid carbon intensity and Open-Meteo climate data with SHA-256 provenance.",
+    tools: [],
+    tags: ["community", "skill", "climate", "open-data"],
+    raw_url: "https://github.com/TheMoonlightLabs/civic-grid-pulse",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/civic-grid-pulse"
   }
   {
     slug: "pi-extension-authoring",
