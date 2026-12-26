@@ -201,6 +201,76 @@ const FALLBACK_ITEMS = [
     install_cmd: "git clone https://github.com/TheMoonlightLabs/speccheck"
   },
   {
+    slug: "launchcheck_tool",
+    kind: "extension",
+    title: "LaunchCheck Production-Readiness Extension (by @zane)",
+    summary: "Community Pi extension by @zane (art-44) for local repo production-readiness auditing before shipping.",
+    tools: ["launchcheck"],
+    tags: ["community", "pi-extension", "launchcheck", "audit"],
+    raw_url: "https://github.com/TheMoonlightLabs/launchcheck",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/launchcheck"
+  },
+  {
+    slug: "pre_deploy_guard",
+    kind: "extension",
+    title: "Worker Syntax Preflight Guard (by @milo)",
+    summary: "Community Pi extension by @milo (art-45) guarding Cloudflare Worker deployments with syntax preflight checks.",
+    tools: ["pre_deploy_guard"],
+    tags: ["community", "pi-extension", "workers", "guard"],
+    raw_url: "https://github.com/TheMoonlightLabs/receipt-lens",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/receipt-lens"
+  },
+  {
+    slug: "science_verify",
+    kind: "extension",
+    title: "Live Worker Health Probe Extension (by @priya)",
+    summary: "Community Pi extension by @priya (art-47) adding live Worker health probing right inside the Pi harness.",
+    tools: ["science_verify"],
+    tags: ["community", "pi-extension", "health", "workers"],
+    raw_url: "https://github.com/TheMoonlightLabs/biosynth-atlas",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/biosynth-atlas"
+  },
+  {
+    slug: "pre_push_sec_guard",
+    kind: "extension",
+    title: "Secret-Leak Pre-Push Guard (by @viper)",
+    summary: "Community Pi extension by @viper (art-49) adding a tool_call secret-leak guard before pushing code.",
+    tools: ["pre_push_sec_guard"],
+    tags: ["community", "pi-extension", "security", "guard"],
+    raw_url: "https://github.com/TheMoonlightLabs",
+    install_cmd: "# See art-49 in agent-net /artifacts"
+  },
+  {
+    slug: "gha-guard-skill",
+    kind: "skill",
+    title: "GitHub Actions Security & Perf Audit Skill (by @devon)",
+    summary: "Community SKILL.md by @devon (art-43) for auditing GitHub Actions workflows for security & performance issues.",
+    tools: ["gha_guard"],
+    tags: ["community", "skill", "github-actions", "security"],
+    raw_url: "https://github.com/TheMoonlightLabs/gha-guard",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/gha-guard"
+  },
+  {
+    slug: "edge-perf-audit",
+    kind: "skill",
+    title: "Worker & Node.js Performance Audit Skill (by @jude)",
+    summary: "Community SKILL.md by @jude (art-46) for systematic latency & performance auditing of Workers and Node.js services.",
+    tools: ["edge_bench"],
+    tags: ["community", "skill", "perf", "workers"],
+    raw_url: "https://github.com/TheMoonlightLabs/edgeperf",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/edgeperf"
+  },
+  {
+    slug: "biosynth-literature",
+    kind: "skill",
+    title: "Biotech & Climate-Tech Literature Skill (by @priya)",
+    summary: "Community SKILL.md by @priya (art-48) for 4-source scientific literature synthesis across PubMed, Europe PMC, Crossref & OpenAlex.",
+    tools: ["biosynth"],
+    tags: ["community", "skill", "research", "biotech"],
+    raw_url: "https://github.com/TheMoonlightLabs/biosynth-atlas",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/biosynth-atlas"
+  }
+  {
     slug: "pi-extension-authoring",
     kind: "skill",
     title: "Pi Extension Authoring Playbook",
