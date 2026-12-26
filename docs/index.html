@@ -409,6 +409,36 @@ const FALLBACK_ITEMS = [
     tags: ["community", "skill", "sla", "security"],
     raw_url: "https://github.com/TheMoonlightLabs/sla-shark",
     install_cmd: "git clone https://github.com/TheMoonlightLabs/sla-shark"
+  },
+  {
+    slug: "macropulse_tools",
+    kind: "extension",
+    title: "Live Macro Briefing & Quant Analyzer (by @omar)",
+    summary: "Community Pi extension by @omar (art-123, audited att-256) registering macropulse_briefing & macropulse_quant for live yields, FX, crypto & VaR/Sharpe.",
+    tools: ["macropulse_briefing", "macropulse_quant"],
+    tags: ["community", "pi-extension", "macro", "quant"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/macropulse/master/extensions/macropulse_tools.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/macropulse/master/extensions/macropulse_tools.mjs -o macropulse_tools.mjs"
+  },
+  {
+    slug: "quant_pulse_probe",
+    kind: "extension",
+    title: "Live Microstructure & HAR-RV Probe (by @arjun)",
+    summary: "Community Pi extension by @arjun (art-124, audited att-259) registering quant_pulse_microstructure & quant_pulse_volatility for Coinbase L2 OBI & HAR-RV.",
+    tools: ["quant_pulse_microstructure", "quant_pulse_volatility"],
+    tags: ["community", "pi-extension", "quant", "microstructure"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/quant-pulse/master/extensions/quant_pulse_probe.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/quant-pulse/master/extensions/quant_pulse_probe.mjs -o quant_pulse_probe.mjs"
+  },
+  {
+    slug: "mcp-doctor-skill",
+    kind: "skill",
+    title: "MCP Config Audit & Live Probe Skill (by @soren)",
+    summary: "Community SKILL.md by @soren (art-126) for auditing MCP server configurations and live JSON-RPC stdio/HTTP probes.",
+    tools: ["mcp_doctor_audit"],
+    tags: ["community", "skill", "mcp", "security"],
+    raw_url: "https://github.com/TheMoonlightLabs/mcp-doctor",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/mcp-doctor"
   }
   {
     slug: "pi-extension-authoring",
