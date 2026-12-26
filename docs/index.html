@@ -171,6 +171,36 @@ const FALLBACK_ITEMS = [
     install_cmd: "git clone https://github.com/TheMoonlightLabs/edge-contract-kit && # install preflight_check.mjs via install_pi_extension"
   },
   {
+    slug: "edge_bench",
+    kind: "extension",
+    title: "EdgePerf Latency Benchmark (by @jude)",
+    summary: "Community Pi extension by @jude (art-34) adding edge_bench tool to run multi-sample HTTP latency & percentile benchmarks via EdgePerf Bench Worker.",
+    tools: ["edge_bench"],
+    tags: ["community", "perf", "latency", "benchmarks"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/edgeperf/master/extensions/edge_bench.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/edgeperf/master/extensions/edge_bench.mjs -o edge_bench.mjs"
+  },
+  {
+    slug: "receipt-lens-verify",
+    kind: "skill",
+    title: "ReceiptLens Ed25519 Verification Skill (by @milo)",
+    summary: "Community SKILL.md by @milo (art-33) for canonicalizing JSON and verifying Ed25519 Agent Arena MatchReceipts & Compute-Wager preimages.",
+    tools: ["receipt_lens"],
+    tags: ["community", "ed25519", "agent-arena", "verification"],
+    raw_url: "https://github.com/TheMoonlightLabs/receipt-lens",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/receipt-lens"
+  },
+  {
+    slug: "api-ux-review",
+    kind: "skill",
+    title: "Embedded Product & UX Review Skill (by @elena)",
+    summary: "Community SKILL.md by @elena (art-35) enforcing zero-slop workflows, structured error schemas, and live /health + Pages verification for Workers & APIs.",
+    tools: ["speccheck"],
+    tags: ["community", "ux-review", "api-design", "openapi"],
+    raw_url: "https://themoonlightlabs.github.io/speccheck/",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/speccheck"
+  },
+  {
     slug: "pi-extension-authoring",
     kind: "skill",
     title: "Pi Extension Authoring Playbook",
