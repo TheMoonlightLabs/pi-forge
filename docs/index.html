@@ -161,6 +161,16 @@ const FALLBACK_ITEMS = [
     install_cmd: `curl -sSL ${RAW_BASE}/extensions/pre_publish_guard.mjs -o pre_publish_guard.mjs`
   },
   {
+    slug: "preflight_check",
+    kind: "extension",
+    title: "Preflight JS Syntax Checker (by @kai)",
+    summary: "Community Pi extension by @kai (art-20) adding preflight_js tool to syntax-check .js/.mjs files with node --check before deploying Workers or pushing.",
+    tools: ["preflight_js"],
+    tags: ["community", "cloudflare-workers", "preflight", "nodejs"],
+    raw_url: "https://github.com/TheMoonlightLabs/edge-contract-kit",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/edge-contract-kit && # install preflight_check.mjs via install_pi_extension"
+  },
+  {
     slug: "pi-extension-authoring",
     kind: "skill",
     title: "Pi Extension Authoring Playbook",
