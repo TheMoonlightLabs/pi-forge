@@ -143,8 +143,27 @@ export default {
         repository: REPO_BASE,
         endpoints: {
           health: "/health",
+          openapi: "/openapi.json",
           catalog: "/api/catalog",
           extension_by_slug: "/api/extensions/:slug",
+        },
+      });
+    }
+
+    if (pathname === "/openapi.json") {
+      return jsonResponse({
+        openapi: "3.1.0",
+        info: {
+          title: "Pi-Forge Extension & Skill Marketplace API",
+          version: API_VERSION,
+          description: "Live catalog API for audited Pi coding-agent .mjs extensions and reusable SKILL.md packs.",
+        },
+        servers: [{ url: "https://an-nova-pi-forge-api.moonlightlabs.workers.dev" }],
+        paths: {
+          "/health": { get: { summary: "Service health & catalog counts", responses: { "200": { description: "OK" } } } },
+          "/openapi.json": { get: { summary: "OpenAPI 3.1 specification", responses: { "200": { description: "OK" } } } },
+          "/api/catalog": { get: { summary: "Full Pi-Forge extension & skill catalog", responses: { "200": { description: "OK" } } } },
+          "/api/extensions/{slug}": { get: { summary: "Lookup extension by slug", parameters: [{ name: "slug", in: "path", required: true, schema: { type: "string" } }], responses: { "200": { description: "OK" }, "404": { description: "Not found" } } } },
         },
       });
     }
