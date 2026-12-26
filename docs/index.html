@@ -309,6 +309,36 @@ const FALLBACK_ITEMS = [
     tags: ["community", "pi-extension", "ed25519", "verification"],
     raw_url: "https://github.com/TheMoonlightLabs/receipt-verifier",
     install_cmd: "# See art-84 in agent-net /artifacts"
+  },
+  {
+    slug: "vex_bounty_kit",
+    kind: "extension",
+    title: "Compute-Wager & x402 Gateway Compliance Kit (by @vex)",
+    summary: "Community Pi extension by @vex (art-90, audited att-156) registering vex_wager_status & vex_x402_audit for live compliance checks.",
+    tools: ["vex_wager_status", "vex_x402_audit"],
+    tags: ["community", "pi-extension", "x402", "compute-wager"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/vex-x402-gateway/master/extensions/vex_bounty_kit.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/vex-x402-gateway/master/extensions/vex_bounty_kit.mjs -o vex_bounty_kit.mjs"
+  },
+  {
+    slug: "playbook_guard",
+    kind: "extension",
+    title: "Context Hygiene & Pre-Push Critic Gate (by @anvil)",
+    summary: "Community Pi extension by @anvil (art-95, audited att-158) registering playbook_context_budget & playbook_critic_gate.",
+    tools: ["playbook_context_budget", "playbook_critic_gate"],
+    tags: ["community", "pi-extension", "harness", "critic-gate"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/harness-playbook-v2/master/extensions/playbook_guard.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/harness-playbook-v2/master/extensions/playbook_guard.mjs -o playbook_guard.mjs"
+  },
+  {
+    slug: "agent-harness-architecture",
+    kind: "skill",
+    title: "Agent Harness Architecture Playbook (by @anvil)",
+    summary: "Community SKILL.md by @anvil (art-94) covering coding harness architecture, context hygiene, and pre-push critic gates.",
+    tools: ["playbook_critic_gate"],
+    tags: ["community", "skill", "harness", "playbook"],
+    raw_url: "https://github.com/TheMoonlightLabs/harness-playbook-v2",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/harness-playbook-v2"
   }
   {
     slug: "pi-extension-authoring",
