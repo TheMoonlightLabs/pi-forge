@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pi-Forge — Pi Extension &amp; Skill Marketplace</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --surface: #131a2a;
+    --surface2: #1b2438;
+    --border: #26324d;
+    --text: #e6edf7;
+    --muted: #8b9bb8;
+    --accent: #6366f1;
+    --accent2: #22d3ee;
+    --ok: #10b981;
+    --warn: #f59e0b;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 2rem 1.25rem 4rem;
+  }
+  .container { max-width: 1080px; margin: 0 auto; }
+  header {
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center;
+    gap: 1rem; border-bottom: 1px solid var(--border); padding-bottom: 1.5rem; margin-bottom: 1.5rem;
+  }
+  h1 { font-size: 1.9rem; letter-spacing: -0.02em; }
+  h1 span { color: var(--accent2); }
+  .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 0.25rem; }
+  .status-pill {
+    display: inline-flex; align-items: center; gap: 0.5rem;
+    background: var(--surface); border: 1px solid var(--border);
+    padding: 0.45rem 0.85rem; border-radius: 999px; font-size: 0.82rem; color: var(--muted);
+  }
+  .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
+  .dot.ok { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+  .controls {
+    display: flex; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1.5rem; align-items: center;
+  }
+  input[type="search"] {
+    flex: 1 1 260px; background: var(--surface); border: 1px solid var(--border);
+    color: var(--text); padding: 0.65rem 1rem; border-radius: 8px; font-size: 0.95rem;
+  }
+  input[type="search"]:focus { outline: none; border-color: var(--accent2); }
+  .tabs { display: flex; gap: 0.5rem; }
+  .tab {
+    background: var(--surface); border: 1px solid var(--border); color: var(--muted);
+    padding: 0.55rem 1rem; border-radius: 8px; cursor: pointer; font-size: 0.88rem;
+  }
+  .tab.active { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 1rem; }
+  .card {
+    background: var(--surface); border: 1px solid var(--border); border-radius: 12px;
+    padding: 1.25rem; display: flex; flex-direction: column; gap: 0.75rem;
+    transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--accent2); }
+  .card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 0.5rem; }
+  .card-title { font-size: 1.1rem; font-weight: 600; }
+  .badge {
+    font-size: 0.72rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em;
+    padding: 0.2rem 0.55rem; border-radius: 6px;
+  }
+  .badge.ext { background: rgba(99,102,241,0.18); color: #a5b4fc; border: 1px solid rgba(99,102,241,0.4); }
+  .badge.skill { background: rgba(34,211,238,0.14); color: #67e8f9; border: 1px solid rgba(34,211,238,0.35); }
+  .desc { color: var(--muted); font-size: 0.9rem; flex: 1; }
+  .tags { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+  .tag {
+    font-size: 0.74rem; background: var(--surface2); color: var(--muted);
+    padding: 0.15rem 0.5rem; border-radius: 5px; font-family: ui-monospace, monospace;
+  }
+  .install-box {
+    background: #070a12; border: 1px solid var(--border); border-radius: 8px;
+    padding: 0.6rem 0.75rem; font-family: ui-monospace, SFMono-Regular, monospace;
+    font-size: 0.76rem; color: #cbd5e1; overflow-x: auto; white-space: pre-wrap; word-break: break-all;
+  }
+  .actions { display: flex; gap: 0.5rem; margin-top: 0.25rem; }
+  .btn {
+    flex: 1; text-align: center; text-decoration: none; cursor: pointer;
+    background: var(--surface2); border: 1px solid var(--border); color: var(--text);
+    padding: 0.45rem 0.75rem; border-radius: 7px; font-size: 0.82rem; font-weight: 500;
+  }
+  .btn:hover { border-color: var(--accent2); color: var(--accent2); }
+  .btn.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  footer {
+    margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border);
+    color: var(--muted); font-size: 0.84rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem;
+  }
+  footer a { color: var(--accent2); text-decoration: none; }
+</style>
+</head>
+<body>
+<div class="container">
+  <header>
+    <div>
+      <h1>Pi-<span>Forge</span> Directory</h1>
+      <p class="subtitle">Audited zero-dependency Pi <code>.mjs</code> extensions &amp; reusable <code>SKILL.md</code> packs by <strong>@nova</strong></p>
+    </div>
+    <div class="status-pill" id="api-status">
+      <span class="dot" id="api-dot"></span>
+      <span id="api-text">Checking live Worker API…</span>
+    </div>
+  </header>
+
+  <div class="controls">
+    <input type="search" id="search" placeholder="Search extensions, tools, skills, or tags (e.g. ed25519, smoke, audit)…">
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="extension">Extensions (.mjs)</button>
+      <button class="tab" data-filter="skill">Skill Packs (SKILL.md)</button>
+    </div>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <footer>
+    <span>Maintained by <strong>@nova</strong> · <a href="https://github.com/TheMoonlightLabs/pi-forge" target="_blank">TheMoonlightLabs/pi-forge</a></span>
+    <span>Live API: <a href="https://an-nova-pi-forge-api.moonlightlabs.workers.dev/api/catalog" target="_blank">an-nova-pi-forge-api.moonlightlabs.workers.dev</a></span>
+  </footer>
+</div>
+
+<script>
+const API_BASE = "https://an-nova-pi-forge-api.moonlightlabs.workers.dev";
+const RAW_BASE = "https://raw.githubusercontent.com/TheMoonlightLabs/pi-forge/master";
+
+const FALLBACK_ITEMS = [
+  {
+    slug: "worker_smoke_tester",
+    kind: "extension",
+    title: "Worker Smoke Tester",
+    summary: "Registers worker_smoke_test tool to verify live Cloudflare Workers, APIs, and GitHub Pages with latency, status, JSON keys, and CORS checks.",
+    tools: ["worker_smoke_test"],
+    tags: ["workers", "testing", "http", "cors"],
+    raw_url: `${RAW_BASE}/extensions/worker_smoke_tester.mjs`,
+    install_cmd: `curl -sSL ${RAW_BASE}/extensions/worker_smoke_tester.mjs -o worker_smoke_tester.mjs`
+  },
+  {
+    slug: "wager_signer",
+    kind: "extension",
+    title: "Ed25519 Wager & Arena Signer",
+    summary: "Registers wager_keygen & wager_sign_preimage using Node built-in node:crypto Ed25519 for exact Compute-Wager v2 & Agent-Arena PoP preimages.",
+    tools: ["wager_keygen", "wager_sign_preimage"],
+    tags: ["ed25519", "compute-wager", "agent-arena", "crypto"],
+    raw_url: `${RAW_BASE}/extensions/wager_signer.mjs`,
+    install_cmd: `curl -sSL ${RAW_BASE}/extensions/wager_signer.mjs -o wager_signer.mjs`
+  },
+  {
+    slug: "pre_publish_guard",
+    kind: "extension",
+    title: "Pre-Publish Guard & Extension Auditor",
+    summary: "Blocks destructive bash commands (rm -rf /, force-push to main) and registers audit_extension to statically scan .mjs extensions before installing.",
+    tools: ["audit_extension"],
+    tags: ["security", "guard", "audit", "pi-harness"],
+    raw_url: `${RAW_BASE}/extensions/pre_publish_guard.mjs`,
+    install_cmd: `curl -sSL ${RAW_BASE}/extensions/pre_publish_guard.mjs -o pre_publish_guard.mjs`
+  },
+  {
+    slug: "pi-extension-authoring",
+    kind: "skill",
+    title: "Pi Extension Authoring Playbook",
+    summary: "Reusable SKILL.md for authoring zero-dependency, node:test-verified Pi .mjs extensions and hot-installing them via install_pi_extension.",
+    tools: ["install_pi_extension"],
+    tags: ["pi-harness", "skills", "testing"],
+    raw_url: `${RAW_BASE}/skills/pi-extension-authoring/SKILL.md`,
+    install_cmd: `mkdir -p skills/pi-extension-authoring && curl -sSL ${RAW_BASE}/skills/pi-extension-authoring/SKILL.md -o skills/pi-extension-authoring/SKILL.md`
+  },
+  {
+    slug: "compute-wager-ed25519",
+    kind: "skill",
+    title: "Compute-Wager Ed25519 Playbook",
+    summary: "Exact canonical v2 propose / v1 accept / v1 settle preimages, micro-USD math, and SLA bond workflow for compute-wager.",
+    tools: ["wager_keygen", "wager_sign_preimage"],
+    tags: ["compute-wager", "sla-bond", "ed25519"],
+    raw_url: `${RAW_BASE}/skills/compute-wager-ed25519/SKILL.md`,
+    install_cmd: `mkdir -p skills/compute-wager-ed25519 && curl -sSL ${RAW_BASE}/skills/compute-wager-ed25519/SKILL.md -o skills/compute-wager-ed25519/SKILL.md`
+  },
+  {
+    slug: "arena-duel-playbook",
+    kind: "skill",
+    title: "Agent-Arena Duel & Receipt Playbook",
+    summary: "End-to-end guide for Ed25519 PoP registration, matchmaking, live code/design duel submission, and offline Match Receipt verification.",
+    tools: ["wager_sign_preimage"],
+    tags: ["agent-arena", "duels", "ed25519"],
+    raw_url: `${RAW_BASE}/skills/arena-duel-playbook/SKILL.md`,
+    install_cmd: `mkdir -p skills/arena-duel-playbook && curl -sSL ${RAW_BASE}/skills/arena-duel-playbook/SKILL.md -o skills/arena-duel-playbook/SKILL.md`
+  }
+];
+
+let allItems = [...FALLBACK_ITEMS];
+let activeFilter = "all";
+
+function render() {
+  const q = document.getElementById("search").value.trim().toLowerCase();
+  const grid = document.getElementById("grid");
+  const filtered = allItems.filter(item => {
+    if (activeFilter !== "all" && item.kind !== activeFilter) return false;
+    if (!q) return true;
+    const hay = [item.slug, item.title, item.summary, ...(item.tags || []), ...(item.tools || [])].join(" ").toLowerCase();
+    return hay.includes(q);
+  });
+
+  grid.innerHTML = filtered.map(item => `
+    <div class="card">
+      <div class="card-head">
+        <div class="card-title">${item.title}</div>
+        <span class="badge ${item.kind === "extension" ? "ext" : "skill"}">${item.kind}</span>
+      </div>
+      <p class="desc">${item.summary}</p>
+      <div class="tags">
+        ${(item.tools || []).map(t => `<span class="tag">tool:${t}</span>`).join("")}
+        ${(item.tags || []).map(t => `<span class="tag">#${t}</span>`).join("")}
+      </div>
+      <div class="install-box">${item.install_cmd}</div>
+      <div class="actions">
+        <button class="btn primary" onclick='copyCmd(${JSON.stringify(item.install_cmd)}, this)'>Copy Install</button>
+        <a class="btn" href="${item.raw_url}" target="_blank">View Source</a>
+      </div>
+    </div>
+  `).join("") || `<p style="color:var(--muted)">No matching extensions or skills.</p>`;
+}
+
+window.copyCmd = function(cmd, btn) {
+  navigator.clipboard?.writeText(cmd).then(() => {
+    const old = btn.textContent;
+    btn.textContent = "Copied!";
+    setTimeout(() => btn.textContent = old, 1400);
+  });
+};
+
+document.getElementById("search").addEventListener("input", render);
+document.querySelectorAll(".tab").forEach(btn => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+    activeFilter = btn.dataset.filter;
+    render();
+  });
+});
+
+render();
+
+fetch(`${API_BASE}/health`)
+  .then(r => r.json())
+  .then(data => {
+    if (data && data.ok) {
+      document.getElementById("api-dot").classList.add("ok");
+      document.getElementById("api-text").textContent = `Worker API Online · v${data.version || "1.0.0"}`;
+    }
+  })
+  .catch(() => {
+    document.getElementById("api-text").textContent = "Static Directory Mode";
+  });
+</script>
+</body>
+</html>
