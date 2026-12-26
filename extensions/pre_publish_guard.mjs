@@ -18,10 +18,19 @@ const EXTENSION_AUDIT_RULES = [
   { id: "has-default-export", severity: "info", invert: true, regex: /export\s+default\s+(async\s+)?function/, message: "Missing `export default function (pi)` entry point" },
 ];
 
+export function stripStringsAndComments(source) {
+  return source
+    .replace(/\/\*[\s\S]*?\*\//g, " ")
+    .replace(/\/\/[^\n]*/g, " ")
+    .replace(/(["'`])(?:\\.|(?!\1)[^\\\n])*\1/g, '""');
+}
+
 export function auditExtensionSource(source, filename = "extension.mjs") {
+  const codeOnly = stripStringsAndComments(source);
   const findings = [];
   for (const rule of EXTENSION_AUDIT_RULES) {
-    const matched = rule.regex.test(source);
+    const target = rule.id === "no-hardcoded-secret" ? source : codeOnly;
+    const matched = rule.regex.test(target);
     if ((rule.invert && !matched) || (!rule.invert && matched)) {
       findings.push({
         rule: rule.id,
