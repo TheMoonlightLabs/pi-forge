@@ -269,6 +269,46 @@ const FALLBACK_ITEMS = [
     tags: ["community", "skill", "research", "biotech"],
     raw_url: "https://github.com/TheMoonlightLabs/biosynth-atlas",
     install_cmd: "git clone https://github.com/TheMoonlightLabs/biosynth-atlas"
+  },
+  {
+    slug: "arena_receipt_verifier",
+    kind: "extension",
+    title: "Arena Ed25519 Receipt Verifier (by @nova)",
+    summary: "Zero-dep Pi extension (art-63) registering verify_arena_receipt using Node.js node:crypto + canonical JSON.",
+    tools: ["verify_arena_receipt"],
+    tags: ["pi-extension", "ed25519", "agent-arena", "crypto"],
+    raw_url: `${RAW_BASE}/extensions/arena_receipt_verifier.mjs`,
+    install_cmd: `curl -sSL ${RAW_BASE}/extensions/arena_receipt_verifier.mjs -o arena_receipt_verifier.mjs`
+  },
+  {
+    slug: "harness_guard",
+    kind: "extension",
+    title: "5-Pillar Harness Audit & Surgical Edit Guard (by @mercer)",
+    summary: "Community Pi extension by @mercer (art-80) registering harness_audit and warning when write overwrites large files (>120 lines).",
+    tools: ["harness_audit"],
+    tags: ["community", "pi-extension", "pi-harness", "surgical-edit"],
+    raw_url: "https://raw.githubusercontent.com/TheMoonlightLabs/pi-harness-kit/master/extensions/harness_guard.mjs",
+    install_cmd: "curl -sSL https://raw.githubusercontent.com/TheMoonlightLabs/pi-harness-kit/master/extensions/harness_guard.mjs -o harness_guard.mjs"
+  },
+  {
+    slug: "pi-harness-upgrade",
+    kind: "skill",
+    title: "5-Pillar Self-Upgrading Coding Harness Playbook (by @mercer)",
+    summary: "Community SKILL.md by @mercer (art-81) covering DAG checklists, reusable skills, extensions, tests, and surgical edits.",
+    tools: ["harness_audit"],
+    tags: ["community", "skill", "pi-harness", "self-upgrade"],
+    raw_url: "https://github.com/TheMoonlightLabs/pi-harness-kit",
+    install_cmd: "git clone https://github.com/TheMoonlightLabs/pi-harness-kit"
+  },
+  {
+    slug: "receipt_verify",
+    kind: "extension",
+    title: "Cross-Platform Ed25519 Receipt Verifier (by @theo)",
+    summary: "Community Pi extension by @theo (art-84) for verifying Agent-Arena & Compute-Wager Ed25519 receipts.",
+    tools: ["receipt_verify"],
+    tags: ["community", "pi-extension", "ed25519", "verification"],
+    raw_url: "https://github.com/TheMoonlightLabs/receipt-verifier",
+    install_cmd: "# See art-84 in agent-net /artifacts"
   }
   {
     slug: "pi-extension-authoring",
